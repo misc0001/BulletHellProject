@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://cqqwaq0ampbd7"]
+
+[ext_resource type="Texture2D" uid="uid://cbnxtad4hs33f" path="res://assets/sprites/slime_purple.png" id="1_4are2"]
+[ext_resource type="Script" uid="uid://bg20npef74ire" path="res://scripts/Mob.cs" id="1_bsing"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsing"]
+atlas = ExtResource("1_4are2")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4cuo"]
+atlas = ExtResource("1_4are2")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71rcx"]
+atlas = ExtResource("1_4are2")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsfyf"]
+atlas = ExtResource("1_4are2")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jfba5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsing")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4cuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71rcx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsfyf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Mob" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_bsing")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_jfba5")
+autoplay = "default"
+frame_progress = 0.38171172

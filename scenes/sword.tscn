@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6rcyrkctp2b5"]
+
+[ext_resource type="Texture2D" uid="uid://bx0chhyo0m848" path="res://assets/sprites/sword.png" id="1_74bdg"]
+[ext_resource type="Script" uid="uid://cpmpa3tn2fvb1" path="res://scripts/Sword.cs" id="1_n355p"]
+[ext_resource type="PackedScene" uid="uid://dxohlpxf2mw83" path="res://scenes/sword_swing.tscn" id="3_s4ec8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e4ynd"]
+radius = 62.39391
+
+[node name="Sword" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_n355p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_e4ynd")
+
+[node name="WeaponPivot" type="Marker2D" parent="."]
+rotation = 0.007076755
+
+[node name="Sword" type="Sprite2D" parent="WeaponPivot"]
+position = Vector2(23, 0)
+rotation = 0.7572505
+texture = ExtResource("1_74bdg")
+
+[node name="SwingPoint" type="Marker2D" parent="WeaponPivot/Sword"]
+unique_name_in_owner = true
+
+[node name="SwordSwing" parent="WeaponPivot/Sword/SwingPoint" instance=ExtResource("3_s4ec8")]
+position = Vector2(23, 0)

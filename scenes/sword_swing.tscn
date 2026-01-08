@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxohlpxf2mw83"]
+
+[ext_resource type="Script" uid="uid://b7v1imlobsgc2" path="res://scripts/SwordSwing.cs" id="1_7e8wt"]
+[ext_resource type="Texture2D" uid="uid://bqqyofikw6ir7" path="res://assets/sprites/SwordSwing.png" id="2_abdts"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yeyyg"]
+radius = 14.0
+
+[node name="SwordSwing" type="Area2D"]
+top_level = true
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_7e8wt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yeyyg")
+
+[node name="SwordSwing" type="Sprite2D" parent="."]
+position = Vector2(9.094947e-13, -3.5762787e-07)
+scale = Vector2(0.05090908, 0.06999999)
+texture = ExtResource("2_abdts")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

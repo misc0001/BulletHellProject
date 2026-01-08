@@ -1,0 +1,23 @@
+Kørsel af projektet
+
+For at køre projektet korrekt skal følgende trin følges:
+
+Installer Godot (Mono-version)
+Projektet er udviklet i Godot med C#-understøttelse. Det er derfor vigtigt at anvende Godot Mono og ikke standardudgaven uden .NET.
+Sørg for, at den Godot-version der anvendes, understøtter C#.
+
+Installer .NET SDK
+Projektet kræver, at .NET er installeret på systemet.
+Godot anvender .NET til at kompilere og køre C#-scripts, og manglende installation vil resultere i compile-fejl.
+
+Åbn projektet i Godot Editor
+Start Godot og vælg Import eller Open Project, og peg på projektets rodmappe.
+Godot vil automatisk indlæse projektfilerne og kompilere C#-koden ved første åbning.
+
+Åbn hovedscenen
+Find projektets hovedscene (main scene) i FileSystem-panelet og åbn den.
+Denne scene indeholder den centrale Game-node, som styrer game-loop, ECS-systemer og mob-opdatering.
+
+Kør projektet
+Start spillet ved at trykke på Play-knappen i Godot Editor.
+Spillet kører herefter i editorens runtime-miljø, hvor performance og frame time kan observeres.
